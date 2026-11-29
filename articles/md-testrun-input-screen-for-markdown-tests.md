@@ -3,7 +3,7 @@ title: "Markdown+GitHubをテストケース管理ツールにしたらちょう
 emoji: "📝"
 type: "tech"
 topics: ["qa", "テスト", "markdown", "github", "ai"]
-published: false
+published: true
 ---
 
 手動テストのケースを、GitHub上のMarkdownでそのまま管理するようにしました。そのうえで、テスト実行のときに結果を入力する画面だけ、自分で作ってみました。社内ではmd-testrunと呼んでいます。
