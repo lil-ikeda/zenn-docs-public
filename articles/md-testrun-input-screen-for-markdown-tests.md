@@ -31,10 +31,11 @@ Markdownに寄せれば、テストケースのバージョン管理、レビュ
 ```mermaid
 flowchart LR
   A["GitHubのMarkdown<br/>レビュー済み"] -->|①実行前にコピー| B["Notionのページ<br/>結果を入力"]
-  B -. ②実行中にケースを修正 .-> B
-  B -. ③誰かが手で書き戻す .-> A
-  A --- C["どちらが新しいか<br/>全員が覚えておく必要がある"]
-  B --- C
+  B -->|②実行中にケースを修正| D["Notionだけが<br/>新しくなる"]
+  D -.->|③誰かが手で書き戻す| A
+  D -.- C["コミュニケーションコスト<br/>どちらが新しいかを<br/>全員が覚えておく必要がある"]
+  classDef cost fill:#fff3cd,stroke:#e0a800,stroke-width:2px,stroke-dasharray:6 4,color:#5c4400
+  class C cost
 ```
 
 実行中にテストケースを直すとNotion側だけが更新され、誰が何を変えたかというgitの記録も失われます。既存ツールのAPIに流し込む方法も、二重管理になる点は同じです。
@@ -52,16 +53,25 @@ sequenceDiagram
     participant G as GitHub
     participant L as Linear
 
+    Note over M,L: 色の付いた部分はmd-testrunが自動で行う
     T->>M: Start test run
-    M->>G: 実行用ブランチとDraft PRを作る
+    rect rgb(225, 239, 254)
+        M->>G: 実行用ブランチとDraft PRを作る
+    end
     T->>M: OK / NG / セルに入力
-    M->>G: Markdownに書き戻してcommit、push
-    G-->>M: ほかの人の入力を取り込む
+    rect rgb(225, 239, 254)
+        M->>G: Markdownに書き戻してcommit、push
+        G-->>M: ほかの人の入力を取り込む
+    end
     T->>M: NGの項目からバグを起票
-    M->>L: Issueを作る
-    M->>G: IssueのURLをMarkdownに書き込む
+    rect rgb(225, 239, 254)
+        M->>L: Issueを作る
+        M->>G: IssueのURLをMarkdownに書き込む
+    end
     T->>M: Finish test run
-    M->>G: PRをReady for reviewにする
+    rect rgb(225, 239, 254)
+        M->>G: PRをReady for reviewにする
+    end
 ```
 
 実行する人が画面でやることは、結果を入れることと、NGを起票することだけです。commit、push、ほかの人の入力の取り込みはツールが裏でやってくれるので、git操作を意識することはありません。
