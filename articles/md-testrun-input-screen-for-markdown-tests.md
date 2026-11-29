@@ -1,5 +1,5 @@
 ---
-title: "Markdown+GitHubをテストケース管理ツールにしたらちょうど良くなった"
+title: "Markdown+GitHubをテストケース管理ツールにしたら、ちょうど良くなった"
 emoji: "📝"
 type: "tech"
 topics: ["qa", "テスト", "markdown", "github", "ai"]
